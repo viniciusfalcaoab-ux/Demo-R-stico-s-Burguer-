@@ -1,0 +1,1188 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Rústico's Burguer | Hambúrguer Artesanal em Embu-Guaçu</title>
+    
+    <meta name="description" content="Os melhores hambúrgueres artesanais de Embu-Guaçu. Delivery, combos, porções e muito mais. Avaliação 4.7 no Google.">
+    <meta name="keywords" content="hambúrguer, hamburgueria, Embu-Guaçu, delivery, artesanal, Rústico's Burguer">
+    <meta property="og:title" content="Rústico's Burguer">
+    <meta property="og:description" content="Hambúrgueres artesanais preparados com ingredientes selecionados. Aberto até as 23:00.">
+    <meta property="og:type" content="website">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    
+    <style>
+        /* ================= ESTILOS GERAIS ================= */
+        :root {
+            --primary: #f5b041;
+            --primary-hover: #ffd26e;
+            --bg-dark: #111;
+            --bg-card: #1b1b1b;
+            --bg-card-hover: #222;
+            --text-light: #fff;
+            --text-muted: #bbb;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+            scroll-behavior: smooth;
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        body {
+            background: var(--bg-dark);
+            color: var(--text-light);
+            overflow-x: hidden;
+            padding-bottom: 80px;
+        }
+        
+        img {
+            max-width: 100%;
+            display: block;
+        }
+        
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+        
+        section {
+            padding: 80px 5%;
+        }
+        
+        .container {
+            max-width: 1300px;
+            margin: auto;
+            width: 100%;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        .section-title h2 {
+            font-size: clamp(28px, 6vw, 36px);
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+        
+        .section-title p {
+            color: var(--text-muted);
+            font-size: 16px;
+        }
+
+        .btn {
+            background: var(--primary);
+            color: var(--bg-dark);
+            padding: 14px 24px;
+            border-radius: 8px;
+            font-weight: 700;
+            transition: .3s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            cursor: pointer;
+            border: none;
+            text-align: center;
+            font-size: 16px;
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            background: var(--primary-hover);
+        }
+
+        /* ================= ANIMAÇÕES SUTIS (FADE-IN) ================= */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+            will-change: opacity, transform;
+        }
+        
+        .fade-in.visivel {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ================= HEADER & NAV ================= */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(0,0,0,.85);
+            backdrop-filter: blur(10px);
+            transition: .4s;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .logo {
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--primary);
+        }
+        
+        .logo span {
+            color: var(--text-light);
+        }
+        
+        .menu {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+        }
+        
+        .menu a {
+            font-weight: 500;
+            font-size: 15px;
+            transition: .3s;
+        }
+        
+        .menu a:hover {
+            color: var(--primary);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            font-size: 28px;
+            color: var(--primary);
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 5px;
+        }
+
+        /* ================= HERO (INÍCIO) ================= */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(rgba(0,0,0,.75),rgba(0,0,0,.85)), url("https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=1600&q=80");
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            padding-top: 100px;
+        }
+        
+        .hero h1 {
+            font-size: clamp(36px, 8vw, 65px);
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+        
+        .hero h1 span {
+            color: var(--primary);
+        }
+        
+        .hero p {
+            font-size: clamp(15px, 4vw, 18px);
+            line-height: 1.6;
+            margin-bottom: 30px;
+            color: #ddd;
+            max-width: 600px;
+        }
+        
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .outline {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+        
+        .outline:hover {
+            background: var(--primary);
+            color: var(--bg-dark);
+        }
+        
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 15px;
+            margin-top: 50px;
+            max-width: 800px;
+        }
+        
+        .stat {
+            background: rgba(27, 27, 27, 0.8);
+            backdrop-filter: blur(5px);
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+            border: 1px solid rgba(245, 176, 65, 0.2);
+        }
+        
+        .stat h2 {
+            font-size: clamp(24px, 6vw, 32px);
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+        
+        .stat p {
+            font-size: 13px;
+            margin: 0;
+        }
+
+        /* ================= CARDÁPIO ================= */
+        .cardapio-categoria {
+            margin-bottom: 60px;
+        }
+
+        .cardapio-categoria h3 {
+            font-size: clamp(22px, 5vw, 28px);
+            border-bottom: 2px solid var(--primary);
+            display: inline-block;
+            margin-bottom: 30px;
+            padding-bottom: 5px;
+        }
+
+        .produtos {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+        }
+        
+        .produto {
+            background: var(--bg-card);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: .3s;
+            display: flex;
+            flex-direction: column;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+        
+        .produto:hover {
+            transform: translateY(-5px);
+            background: var(--bg-card-hover);
+            border-color: rgba(245, 176, 65, 0.3);
+        }
+        
+        .produto-info {
+            padding: 20px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .produto h4 {
+            font-size: 20px;
+            margin-bottom: 10px;
+            color: #fff;
+        }
+        
+        .produto p {
+            color: var(--text-muted);
+            font-size: 14px;
+            line-height: 1.5;
+            margin-bottom: 15px;
+            flex-grow: 1;
+        }
+        
+        .preco-linha {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: auto;
+            padding-top: 15px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .preco-linha span {
+            color: var(--primary);
+            font-size: 22px;
+            font-weight: 700;
+        }
+
+        .btn-add {
+            padding: 10px 16px;
+            font-size: 14px;
+        }
+
+        /* Itens compactos (Adicionais/Bebidas) */
+        .produtos-compactos {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 15px;
+        }
+
+        .produto-compacto {
+            background: var(--bg-card);
+            padding: 15px;
+            border-radius: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+        
+        .produto-compacto h4 { font-size: 15px; }
+        .produto-compacto p { font-size: 12px; color: var(--text-muted); margin-top: 4px; }
+        .produto-compacto span { color: var(--primary); font-weight: bold; }
+        .produto-compacto button {
+            background: var(--primary);
+            color: #000;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* ================= CARRINHO ================= */
+        .carrinho-btn {
+            position: fixed;
+            right: 20px;
+            bottom: 20px;
+            width: 65px;
+            height: 65px;
+            border: none;
+            border-radius: 50%;
+            background: var(--primary);
+            color: #111;
+            font-size: 24px;
+            cursor: pointer;
+            z-index: 999;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+            transition: 0.3s;
+        }
+        
+        .carrinho-btn:hover {
+            transform: scale(1.05);
+        }
+
+        .carrinho-btn span {
+            position: absolute;
+            top: 0px;
+            right: 0px;
+            width: 24px;
+            height: 24px;
+            background: #e74c3c;
+            color: #fff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        
+        .carrinho {
+            position: fixed;
+            right: -100%;
+            top: 0;
+            width: 100%;
+            max-width: 450px;
+            height: 100vh;
+            background: #151515;
+            transition: right 0.4s ease-in-out;
+            padding: 25px;
+            z-index: 1001;
+            overflow-y: auto;
+            box-shadow: -5px 0 25px rgba(0,0,0,0.5);
+        }
+        
+        .carrinho.ativo {
+            right: 0;
+        }
+        
+        .carrinho-topo {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #333;
+        }
+        
+        .carrinho-topo button {
+            background: none;
+            border: none;
+            color: var(--text-light);
+            font-size: 28px;
+            cursor: pointer;
+            padding: 5px;
+        }
+        
+        .itemCarrinho {
+            display: flex;
+            flex-direction: column;
+            margin-bottom: 15px;
+            padding: 15px;
+            background: #222;
+            border-radius: 8px;
+        }
+        
+        .item-info-cart {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            gap: 10px;
+        }
+
+        .item-info-cart b {
+            font-size: 15px;
+            word-wrap: break-word;
+        }
+
+        .item-qtd-cart {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .item-qtd-cart button {
+            background: #333;
+            color: #fff;
+            border: none;
+            width: 35px;
+            height: 35px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn-remover {
+            margin-left: auto;
+            background: #e74c3c !important;
+            font-size: 14px !important;
+            padding: 0 15px;
+            width: auto !important;
+        }
+        
+        .totalBox {
+            margin-top: 25px;
+            padding-top: 15px;
+            border-top: 1px solid #333;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        #observacao {
+            width: 100%;
+            height: 90px;
+            margin-top: 20px;
+            margin-bottom: 20px;
+            padding: 15px;
+            border: 1px solid #333;
+            border-radius: 8px;
+            resize: none;
+            background: #111;
+            color: #fff;
+            font-family: inherit;
+        }
+        
+        #finalizarPedido {
+            width: 100%;
+            font-size: 16px;
+            padding: 16px;
+        }
+
+        /* ================= INFO & FOOTER ================= */
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 40px;
+        }
+
+        .info-card {
+            background: var(--bg-card);
+            padding: 30px 20px;
+            border-radius: 12px;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .info-card i {
+            font-size: 40px;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        footer {
+            background: #0a0a0a;
+            text-align: center;
+            padding: 30px 5%;
+            border-top: 1px solid #222;
+        }
+        
+        .overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.6);
+            z-index: 1000;
+        }
+        .overlay.ativo {
+            display: block;
+        }
+
+        /* ================= MEDIA QUERIES (MOBILE) ================= */
+        @media (max-width: 900px) {
+            .menu {
+                display: flex;
+                flex-direction: column;
+                position: absolute;
+                top: 70px;
+                left: -100%;
+                width: 100%;
+                background: #111;
+                padding: 20px 0;
+                text-align: center;
+                border-bottom: 1px solid #333;
+                transition: 0.3s ease-in-out;
+            }
+            .menu.ativo {
+                left: 0;
+            }
+            .mobile-menu-btn {
+                display: block;
+            }
+            .menu a.btn {
+                display: inline-block;
+                width: 90%;
+                margin: 10px auto;
+            }
+        }
+        
+        @media (max-width: 600px) {
+            section { padding: 60px 20px; }
+            .hero { padding-top: 120px; text-align: center; }
+            .hero-buttons { flex-direction: column; width: 100%; }
+            .hero-buttons .btn { width: 100%; }
+            .produtos { grid-template-columns: 1fr; }
+            .produtos-compactos { grid-template-columns: 1fr; }
+            .carrinho { padding: 20px; }
+            .stats { grid-template-columns: 1fr 1fr; gap: 10px; }
+        }
+
+        @media (max-width: 380px) {
+            .stats { grid-template-columns: 1fr; }
+            .preco-linha { flex-direction: column; align-items: flex-start; gap: 10px; }
+            .preco-linha .btn { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="overlay" id="overlayMenu"></div>
+
+    <!-- HEADER -->
+    <header id="header">
+        <nav>
+            <div class="logo">Rústico's <span>Burguer</span></div>
+            
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+
+            <div class="menu" id="menuNav">
+                <a href="#inicio" class="nav-link">Início</a>
+                <a href="#cardapio" class="nav-link">Cardápio</a>
+                <a href="#avaliacoes" class="nav-link">Avaliações</a>
+                <a href="#contato" class="nav-link">Contato</a>
+                <a href="#cardapio" class="btn nav-link">Pedir Agora</a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- INÍCIO / HERO -->
+    <section class="hero" id="inicio">
+        <div class="container">
+            <div class="fade-in">
+                <h1>O verdadeiro sabor do<br><span>Hambúrguer Artesanal</span></h1>
+                <p>Na Rústico's Burguer você encontra hambúrgueres preparados na hora com ingredientes selecionados. Conheça nossos combos e porções exclusivas e sinta o sabor desde a primeira mordida.</p>
+                <div class="hero-buttons">
+                    <a href="#cardapio" class="btn">Ver Cardápio</a>
+                    <a href="https://wa.me/5511937062611" target="_blank" class="btn outline">
+                        <i class="fa-brands fa-whatsapp"></i> Fale Conosco
+                    </a>
+                </div>
+                <div class="stats">
+                    <div class="stat">
+                        <h2>4.7 <i class="fa-solid fa-star" style="font-size: 18px;"></i></h2>
+                        <p>Google (203+ Avaliações)</p>
+                    </div>
+                    <div class="stat">
+                        <h2>2.2k+</h2>
+                        <p>Seguidores no Instagram</p>
+                    </div>
+                    <div class="stat">
+                        <h2>100%</h2>
+                        <p>Artesanal & Fresco</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CARDÁPIO COMPLETO -->
+    <section id="cardapio">
+        <div class="container">
+            <div class="section-title fade-in">
+                <h2>Nosso Cardápio</h2>
+                <p>Escolha seus produtos favoritos e faça seu pedido agora.</p>
+            </div>
+
+            <!-- CATEGORIA: MELHORES COMBINAÇÕES -->
+            <div class="cardapio-categoria">
+                <h3 class="fade-in">Melhores Combinações</h3>
+                <div class="produtos">
+                    <div class="produto fade-in">
+                        <div class="produto-info">
+                            <h4>Combo Fraldinha</h4>
+                            <p>Queijo cheddar, bacon, ovo, pão brioche, maionese, picles, alface, tomate, cebola roxa.</p>
+                            <div class="preco-linha">
+                                <span>R$ 28,00</span>
+                                <button class="btn btn-add addCarrinho" data-nome="Combo Fraldinha" data-preco="28"><i class="fa-solid fa-plus"></i> Add</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="produto fade-in">
+                        <div class="produto-info">
+                            <h4>Combo Linguiça</h4>
+                            <p>Queijo, cream cheese gorgonzola, ovo, bacon, pão francês redondo com crosta de parmesão, maionese, picles, tomate, cebola roxa.</p>
+                            <div class="preco-linha">
+                                <span>R$ 28,00</span>
+                                <button class="btn btn-add addCarrinho" data-nome="Combo Linguiça" data-preco="28"><i class="fa-solid fa-plus"></i> Add</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="produto fade-in">
+                        <div class="produto-info">
+                            <h4>Combo Frango</h4>
+                            <p>Queijo catupiry, bacon, pão de hambúrguer com crosta de parmesão, maionese, rúcula, tomate, cebola roxa e azeitona.</p>
+                            <div class="preco-linha">
+                                <span>R$ 24,00</span>
+                                <button class="btn btn-add addCarrinho" data-nome="Combo Frango" data-preco="24"><i class="fa-solid fa-plus"></i> Add</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CATEGORIA: LANCHES MAIS PEDIDOS -->
+            <div class="cardapio-categoria">
+                <h3 class="fade-in">Lanches Mais Pedidos</h3>
+                <div class="produtos">
+                    <div class="produto fade-in">
+                        <div class="produto-info">
+                            <h4>Fraldinha Especial</h4>
+                            <p>Cheddar, bacon com gergelim, maionese, alface, tomate e cebola roxa.</p>
+                            <div class="preco-linha">
+                                <span>R$ 24,00</span>
+                                <button class="btn btn-add addCarrinho" data-nome="Fraldinha Especial" data-preco="24"><i class="fa-solid fa-plus"></i> Add</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="produto fade-in">
+                        <div class="produto-info">
+                            <h4>Linguiça Especial</h4>
+                            <p>Mussarela, ovo, parmesão, maionese, alface, tomate e cebola roxa.</p>
+                            <div class="preco-linha">
+                                <span>R$ 23,00</span>
+                                <button class="btn btn-add addCarrinho" data-nome="Linguiça Especial" data-preco="23"><i class="fa-solid fa-plus"></i> Add</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="produto fade-in">
+                        <div class="produto-info">
+                            <h4>Frango Especial</h4>
+                            <p>Catupiry, bacon, pão francês, maionese, alface, tomate e cebola.</p>
+                            <div class="preco-linha">
+                                <span>R$ 24,00</span>
+                                <button class="btn btn-add addCarrinho" data-nome="Frango Especial" data-preco="24"><i class="fa-solid fa-plus"></i> Add</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CATEGORIA: ESCOLHA SEU HAMBÚRGUER (TRADICIONAIS) -->
+            <div class="cardapio-categoria">
+                <h3 class="fade-in">Escolha Seu Hambúrguer</h3>
+                <div class="produtos">
+                    <div class="produto fade-in">
+                        <div class="produto-info">
+                            <h4>Fraldinha</h4>
+                            <p>Hambúrguer artesanal de Fraldinha.</p>
+                            <div class="preco-linha">
+                                <span>R$ 30,00</span>
+                                <button class="btn btn-add addCarrinho" data-nome="Hambúrguer Fraldinha" data-preco="30"><i class="fa-solid fa-plus"></i> Add</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="produto fade-in">
+                        <div class="produto-info">
+                            <h4>Linguiça</h4>
+                            <p>Hambúrguer artesanal de Linguiça.</p>
+                            <div class="preco-linha">
+                                <span>R$ 25,00</span>
+                                <button class="btn btn-add addCarrinho" data-nome="Hambúrguer Linguiça" data-preco="25"><i class="fa-solid fa-plus"></i> Add</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="produto fade-in">
+                        <div class="produto-info">
+                            <h4>Frango</h4>
+                            <p>Hambúrguer artesanal de Frango.</p>
+                            <div class="preco-linha">
+                                <span>R$ 25,00</span>
+                                <button class="btn btn-add addCarrinho" data-nome="Hambúrguer Frango" data-preco="25"><i class="fa-solid fa-plus"></i> Add</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="produto fade-in">
+                        <div class="produto-info">
+                            <h4>Vegano</h4>
+                            <p>Hambúrguer artesanal vegano feito com ingredientes selecionados.</p>
+                            <div class="preco-linha">
+                                <span>R$ 30,00</span>
+                                <button class="btn btn-add addCarrinho" data-nome="Hambúrguer Vegano" data-preco="30"><i class="fa-solid fa-plus"></i> Add</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="produto fade-in">
+                        <div class="produto-info">
+                            <h4>Kids</h4>
+                            <p>Tamanho especial (80g) para as crianças.</p>
+                            <div class="preco-linha">
+                                <span>R$ 19,00</span>
+                                <button class="btn btn-add addCarrinho" data-nome="Hambúrguer Kids" data-preco="19"><i class="fa-solid fa-plus"></i> Add</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CATEGORIA: PORÇÕES -->
+            <div class="cardapio-categoria">
+                <h3 class="fade-in">Porções</h3>
+                <div class="produtos">
+                    <div class="produto fade-in">
+                        <div class="produto-info">
+                            <h4>Batata Comum / Rústica</h4>
+                            <p>Porção crocante 320g.</p>
+                            <div class="preco-linha">
+                                <span>R$ 18,00</span>
+                                <button class="btn btn-add addCarrinho" data-nome="Batata Porção" data-preco="18"><i class="fa-solid fa-plus"></i> Add</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="produto fade-in">
+                        <div class="produto-info">
+                            <h4>Batata de Carinha</h4>
+                            <p>Porção 10 unidades.</p>
+                            <div class="preco-linha">
+                                <span>R$ 20,00</span>
+                                <button class="btn btn-add addCarrinho" data-nome="Batata de Carinha" data-preco="20"><i class="fa-solid fa-plus"></i> Add</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="produto fade-in">
+                        <div class="produto-info">
+                            <h4>Anéis de Cebola</h4>
+                            <p>Porção 16 unidades empanadas.</p>
+                            <div class="preco-linha">
+                                <span>R$ 20,00</span>
+                                <button class="btn btn-add addCarrinho" data-nome="Anéis de Cebola" data-preco="20"><i class="fa-solid fa-plus"></i> Add</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="produto fade-in">
+                        <div class="produto-info">
+                            <h4>Franguito</h4>
+                            <p>Pedaços de frango temperado e empanado (12 unids).</p>
+                            <div class="preco-linha">
+                                <span>R$ 27,00</span>
+                                <button class="btn btn-add addCarrinho" data-nome="Franguito" data-preco="27"><i class="fa-solid fa-plus"></i> Add</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CATEGORIA: ADICIONAIS & MOLHOS -->
+            <div class="cardapio-categoria">
+                <h3 class="fade-in">Adicionais & Molhos</h3>
+                <div class="produtos-compactos">
+                    <div class="produto-compacto fade-in">
+                        <div><h4>Bacon</h4><span>R$ 5,00</span></div>
+                        <button class="addCarrinho" data-nome="Adicional Bacon" data-preco="5">+</button>
+                    </div>
+                    <div class="produto-compacto fade-in">
+                        <div><h4>Ovo</h4><span>R$ 3,00</span></div>
+                        <button class="addCarrinho" data-nome="Adicional Ovo" data-preco="3">+</button>
+                    </div>
+                    <div class="produto-compacto fade-in">
+                        <div><h4>Outros Queijos</h4><span>R$ 4,00</span></div>
+                        <button class="addCarrinho" data-nome="Adicional Queijo" data-preco="4">+</button>
+                    </div>
+                    <div class="produto-compacto fade-in">
+                        <div><h4>Cheddar e Bacon</h4><p>Na batata do combo</p><span>R$ 5,00</span></div>
+                        <button class="addCarrinho" data-nome="Cheddar/Bacon Batata" data-preco="5">+</button>
+                    </div>
+                    <div class="produto-compacto fade-in">
+                        <div><h4>Extra Burger Fraldinha</h4><span>R$ 12,00</span></div>
+                        <button class="addCarrinho" data-nome="Extra Fraldinha" data-preco="12">+</button>
+                    </div>
+                    <div class="produto-compacto fade-in">
+                        <div><h4>Extra Burger Vegano</h4><span>R$ 12,00</span></div>
+                        <button class="addCarrinho" data-nome="Extra Vegano" data-preco="12">+</button>
+                    </div>
+                    <div class="produto-compacto fade-in">
+                        <div><h4>Molho Mac Americano</h4><span>R$ 2,00</span></div>
+                        <button class="addCarrinho" data-nome="Molho Mac" data-preco="2">+</button>
+                    </div>
+                    <div class="produto-compacto fade-in">
+                        <div><h4>Cebola Secreta</h4><span>R$ 2,00</span></div>
+                        <button class="addCarrinho" data-nome="Cebola Secreta" data-preco="2">+</button>
+                    </div>
+                    <div class="produto-compacto fade-in">
+                        <div><h4>Ketchup da Casa</h4><p>400g</p><span>R$ 22,00</span></div>
+                        <button class="addCarrinho" data-nome="Ketchup da Casa 400g" data-preco="22">+</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CATEGORIA: BEBIDAS & SOBREMESAS -->
+            <div class="cardapio-categoria">
+                <h3 class="fade-in">Bebidas & Sobremesas</h3>
+                <div class="produtos-compactos">
+                    <div class="produto-compacto fade-in">
+                        <div><h4>Coca-Cola / Zero</h4><p>Lata 350ml</p><span>R$ 7,00</span></div>
+                        <button class="addCarrinho" data-nome="Coca-Cola Lata" data-preco="7">+</button>
+                    </div>
+                    <div class="produto-compacto fade-in">
+                        <div><h4>Guaraná</h4><p>Lata 350ml</p><span>R$ 7,00</span></div>
+                        <button class="addCarrinho" data-nome="Guaraná Lata" data-preco="7">+</button>
+                    </div>
+                    <div class="produto-compacto fade-in">
+                        <div><h4>Sucos Dell Vale</h4><p>Uva/Maracujá/Pêssego</p><span>R$ 7,00</span></div>
+                        <button class="addCarrinho" data-nome="Suco Dell Vale" data-preco="7">+</button>
+                    </div>
+                    <div class="produto-compacto fade-in">
+                        <div><h4>Heineken / Zero</h4><p>Long Neck</p><span>R$ 13,00</span></div>
+                        <button class="addCarrinho" data-nome="Cerveja Heineken" data-preco="13">+</button>
+                    </div>
+                    <div class="produto-compacto fade-in">
+                        <div><h4>Eisenbahn</h4><p>Long Neck</p><span>R$ 12,00</span></div>
+                        <button class="addCarrinho" data-nome="Cerveja Eisenbahn" data-preco="12">+</button>
+                    </div>
+                    <div class="produto-compacto fade-in">
+                        <div><h4>Água com Gás</h4><span>R$ 5,00</span></div>
+                        <button class="addCarrinho" data-nome="Água com Gás" data-preco="5">+</button>
+                    </div>
+                    <div class="produto-compacto fade-in">
+                        <div><h4>Pudinzão</h4><p>200ml</p><span>R$ 12,00</span></div>
+                        <button class="addCarrinho" data-nome="Pudinzão" data-preco="12">+</button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- AVALIAÇÕES -->
+    <section id="avaliacoes" style="background: var(--bg-card);">
+        <div class="container">
+            <div class="section-title fade-in">
+                <h2>O que nossos clientes dizem</h2>
+                <p>Nota 4.7 <i class="fa-solid fa-star" style="color:var(--primary)"></i> Baseado em 203 avaliações no Google</p>
+            </div>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 25px;">
+                <div class="fade-in" style="background: var(--bg-dark); padding: 30px; border-radius: 12px; border: 1px solid #333;">
+                    <span style="color: var(--primary); font-size: 20px;">★★★★★</span>
+                    <p style="margin: 15px 0; font-style: italic;">"Excelente lugar, otimos lanches e rápidos na entrega também."</p>
+                    <b style="color: var(--text-muted);">Cliente Google</b>
+                </div>
+                <div class="fade-in" style="background: var(--bg-dark); padding: 30px; border-radius: 12px; border: 1px solid #333;">
+                    <span style="color: var(--primary); font-size: 20px;">★★★★★</span>
+                    <p style="margin: 15px 0; font-style: italic;">"Lanche incrivelmente gostoso, batatas e anéis de cebola."</p>
+                    <b style="color: var(--text-muted);">Cliente Google</b>
+                </div>
+                <div class="fade-in" style="background: var(--bg-dark); padding: 30px; border-radius: 12px; border: 1px solid #333;">
+                    <span style="color: var(--primary); font-size: 20px;">★★★★★</span>
+                    <p style="margin: 15px 0; font-style: italic;">"Ambiente agradável, ótimo atendimento, bom preço e deliciosos sanduíches!"</p>
+                    <b style="color: var(--text-muted);">Cliente Google</b>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTATO & INFOS -->
+    <section id="contato">
+        <div class="container">
+            <div class="section-title fade-in">
+                <h2>Visite-nos ou Peça em Casa</h2>
+            </div>
+            
+            <div class="info-grid">
+                <div class="info-card fade-in">
+                    <i class="fa-solid fa-location-dot"></i>
+                    <h3>Localização</h3>
+                    <p style="margin-top:10px; color:var(--text-muted);">Rua Arlindo Luz, 33 - Centro<br>Embu-Guaçu - SP, 06900-120</p>
+                </div>
+                <div class="info-card fade-in">
+                    <i class="fa-solid fa-clock"></i>
+                    <h3>Horário</h3>
+                    <p style="margin-top:10px; color:var(--text-muted);">Quinta a Sábado<br>das 17h30 às 23h00</p>
+                </div>
+                <div class="info-card fade-in">
+                    <i class="fa-brands fa-whatsapp"></i>
+                    <h3>Contato</h3>
+                    <p style="margin-top:10px; color:var(--text-muted);">(11) 93706-2611</p>
+                    <p style="margin-top:5px; color:var(--primary);">@rusticos_burguer</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Rústico's Burguer. Todos os direitos reservados.</p>
+    </footer>
+
+    <!-- BOTÃO DE CARRINHO (FLUTUANTE) -->
+    <button id="abrirCarrinho" class="carrinho-btn">
+        <i class="fa-solid fa-cart-shopping"></i>
+        <span id="contadorCarrinho">0</span>
+    </button>
+
+    <!-- PAINEL DO CARRINHO (LATERAL) -->
+    <div class="overlay" id="overlayCarrinho"></div>
+    <div id="carrinho" class="carrinho">
+        <div class="carrinho-topo">
+            <h2>Seu Pedido</h2>
+            <button id="fecharCarrinho"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        
+        <div id="listaCarrinho">
+            <p style="text-align: center; color: #888; margin-top: 20px;">Seu carrinho está vazio.</p>
+        </div>
+        
+        <div class="totalBox">
+            <h3>Total:</h3>
+            <h2 id="totalPedido" style="color: var(--primary);">R$ 0,00</h2>
+        </div>
+        
+        <textarea id="observacao" placeholder="Alguma observação? (Ex: Tirar cebola, troco para R$50)"></textarea>
+        
+        <button id="finalizarPedido" class="btn">
+            <i class="fa-brands fa-whatsapp"></i> Finalizar Pedido
+        </button>
+    </div>
+
+    <!-- ================= SCRIPTS ================= -->
+    <script>
+        // --------- OBSERVER DE ANIMAÇÃO (FADE-IN SUTIL) ---------
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.15
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visivel');
+                    observer.unobserve(entry.target); 
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+
+        // --------- MENU MOBILE & SCROLL ---------
+        const header = document.getElementById("header");
+        const mobileBtn = document.getElementById("mobileMenuBtn");
+        const menuNav = document.getElementById("menuNav");
+        const navLinks = document.querySelectorAll(".nav-link");
+        const overlayMenu = document.getElementById("overlayMenu");
+
+        window.addEventListener("scroll", () => {
+            header.style.boxShadow = window.scrollY > 40 ? "0 4px 20px rgba(0,0,0,0.5)" : "none";
+        });
+
+        function fecharMenu() {
+            menuNav.classList.remove("ativo");
+            overlayMenu.classList.remove("ativo");
+        }
+
+        mobileBtn.onclick = () => {
+            menuNav.classList.toggle("ativo");
+            overlayMenu.classList.toggle("ativo");
+        };
+
+        overlayMenu.onclick = fecharMenu;
+        navLinks.forEach(link => link.onclick = fecharMenu);
+
+
+        // --------- LOGICA DO CARRINHO ---------
+        const carrinho = [];
+        const lista = document.getElementById("listaCarrinho");
+        const total = document.getElementById("totalPedido");
+        const contador = document.getElementById("contadorCarrinho");
+        const painel = document.getElementById("carrinho");
+        const overlayCarrinho = document.getElementById("overlayCarrinho");
+
+        function abrirPainelCarrinho() {
+            painel.classList.add("ativo");
+            overlayCarrinho.classList.add("ativo");
+        }
+
+        function fecharPainelCarrinho() {
+            painel.classList.remove("ativo");
+            overlayCarrinho.classList.remove("ativo");
+        }
+
+        document.getElementById("abrirCarrinho").onclick = abrirPainelCarrinho;
+        document.getElementById("fecharCarrinho").onclick = fecharPainelCarrinho;
+        overlayCarrinho.onclick = fecharPainelCarrinho;
+
+        // Adicionar itens
+        document.querySelectorAll(".addCarrinho").forEach(botao => {
+            botao.onclick = () => {
+                const nomeItem = botao.dataset.nome;
+                const precoItem = Number(botao.dataset.preco);
+                
+                const existente = carrinho.find(item => item.nome === nomeItem);
+                
+                if (existente) {
+                    existente.qtd++;
+                } else {
+                    carrinho.push({ nome: nomeItem, preco: precoItem, qtd: 1 });
+                }
+                
+                atualizarCarrinho();
+                
+                // Animação no botão do carrinho flutuante
+                const btnIcon = document.querySelector(".carrinho-btn");
+                btnIcon.style.transform = "scale(1.2)";
+                setTimeout(() => btnIcon.style.transform = "scale(1)", 200);
+            };
+        });
+
+        function atualizarCarrinho() {
+            let soma = 0;
+            let totalItens = 0;
+
+            if(carrinho.length === 0) {
+                lista.innerHTML = "<p style='text-align: center; color: #888; margin-top: 20px;'>Seu carrinho está vazio.</p>";
+            } else {
+                lista.innerHTML = "";
+                carrinho.forEach((item, index) => {
+                    const subtotal = item.preco * item.qtd;
+                    soma += subtotal;
+                    totalItens += item.qtd;
+                    
+                    lista.innerHTML += `
+                        <div class="itemCarrinho">
+                            <div class="item-info-cart">
+                                <b>${item.nome}</b>
+                                <span style="white-space:nowrap;">R$ ${subtotal.toFixed(2)}</span>
+                            </div>
+                            <div class="item-qtd-cart">
+                                <button onclick="diminuir(${index})">-</button>
+                                <span>${item.qtd}</span>
+                                <button onclick="aumentar(${index})">+</button>
+                                <button class="btn-remover" onclick="remover(${index})">
+                                    <i class="fa-solid fa-trash"></i>
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                });
+            }
+            
+            contador.innerHTML = totalItens;
+            total.innerHTML = "R$ " + soma.toFixed(2);
+        }
+
+        function aumentar(i) {
+            carrinho[i].qtd++;
+            atualizarCarrinho();
+        }
+
+        function diminuir(i) {
+            if (carrinho[i].qtd > 1) {
+                carrinho[i].qtd--;
+            } else {
+                carrinho.splice(i, 1);
+            }
+            atualizarCarrinho();
+        }
+
+        function remover(i) {
+            carrinho.splice(i, 1);
+            atualizarCarrinho();
+        }
+
+        // Finalizar Pedido via WhatsApp (Número atualizado)
+        document.getElementById("finalizarPedido").onclick = () => {
+            if (carrinho.length === 0) {
+                alert("Seu carrinho está vazio. Adicione itens antes de finalizar.");
+                return;
+            }
+
+            let mensagem = "🍔 *NOVO PEDIDO RÚSTICO'S BURGUER*%0A%0A";
+            let totalPedido = 0;
+
+            carrinho.forEach(item => {
+                const subtotal = item.preco * item.qtd;
+                totalPedido += subtotal;
+                mensagem += `• ${item.qtd}x ${item.nome} - R$ ${subtotal.toFixed(2)}%0A`;
+            });
+
+            mensagem += "%0A--------------------%0A";
+            mensagem += `*TOTAL DO PEDIDO:* R$ ${totalPedido.toFixed(2)}%0A`;
+
+            const obs = document.getElementById("observacao").value.trim();
+            if (obs !== "") {
+                mensagem += `%0A📝 *Observações:*%0A${obs}%0A`;
+            }
+            
+            mensagem += "%0A_Pedido realizado através do cardápio digital._";
+            
+            // Número formatado DDI + DDD + NÚMERO
+            const numeroWhatsApp = "5511937062611";
+            window.open(`https://wa.me/${numeroWhatsApp}?text=${mensagem}`, "_blank");
+        }
+    </script>
+</body>
+</html>
